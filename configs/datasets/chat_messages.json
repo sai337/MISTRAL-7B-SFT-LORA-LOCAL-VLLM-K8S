@@ -1,0 +1,14 @@
+{
+  "kind": "chat_messages",
+  "mapping": {
+    "messages_field": "messages",
+    "user_roles": [
+      "user",
+      "human"
+    ],
+    "assistant_roles": [
+      "assistant",
+      "gpt"
+    ]
+  }
+}

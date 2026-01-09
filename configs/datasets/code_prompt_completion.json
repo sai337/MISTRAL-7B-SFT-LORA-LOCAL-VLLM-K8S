@@ -1,0 +1,7 @@
+{
+  "kind": "code_prompt_completion",
+  "mapping": {
+    "prompt_field": "prompt",
+    "completion_field": "completion"
+  }
+}

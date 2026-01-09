@@ -1,0 +1,14 @@
+# vLLM CPU build from source (per vLLM CPU install docs).
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git build-essential cmake ninja-build && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt
+RUN pip install -U pip setuptools wheel build
+RUN pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
+RUN git clone https://github.com/vllm-project/vllm.git
+WORKDIR /opt/vllm
+RUN pip install -v -r requirements/cpu-build.txt --extra-index-url https://download.pytorch.org/whl/cpu
+RUN pip install -v -r requirements/cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+RUN VLLM_TARGET_DEVICE=cpu pip install . --no-build-isolation
+WORKDIR /workspace
+EXPOSE 8000
+ENTRYPOINT ["python","-m","vllm.entrypoints.openai.api_server"]

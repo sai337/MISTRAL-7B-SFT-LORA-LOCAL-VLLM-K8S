@@ -1,0 +1,51 @@
+run:
+  task: sft
+  mode: lora
+  run_name: sft_lora_mistral7b_local
+
+compute:
+  device: auto        # "cuda" recommended for 7B training; "cpu" will be extremely slow
+  dtype: float16
+  num_threads: 16
+  interop_threads: 2
+
+model:
+  base_model: mistralai/Mistral-7B-Instruct-v0.3
+  revision: main
+  max_length: 2048
+  chat_template: auto
+
+data:
+  local_sources:
+    - name: internal_docs
+      path: data/local_docs
+      glob: "**/*"
+      weight: 1.0
+  csv:
+    columns: ""
+    delimiter: ","
+  chunk:
+    max_chars: 1600
+    overlap_chars: 200
+  sft_builder:
+    mode: "from_jsonl_pairs"
+    jsonl_pairs_path: "data/sft/train_pairs.jsonl"
+
+train:
+  output_dir: outputs
+  max_steps: 800
+  per_device_batch_size: 1
+  grad_accum_steps: 8
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  warmup_steps: 50
+  max_grad_norm: 1.0
+  log_every: 10
+  save_every: 100
+  seed: 123
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]

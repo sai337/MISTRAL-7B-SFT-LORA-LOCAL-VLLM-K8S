@@ -1,0 +1,5 @@
+env:
+  - name: OPENAI_API_BASE_URL
+    value: http://gateway.llm.svc.cluster.local:9000/v1
+  - name: OPENAI_API_KEY
+    value: local-dev-key

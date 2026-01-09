@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+  namespace: llm
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: vllm}
+  template:
+    metadata:
+      labels: {app: vllm}
+    spec:
+      containers:
+        - name: vllm
+          image: REPLACE_ME/vllm-cpu:latest
+          args:
+            - --model
+            - /models/mistral7b_local
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --max-model-len
+            - "4096"
+            - --enable-prefix-caching
+            - --enable-chunked-prefill
+          ports:
+            - containerPort: 8000
+          volumeMounts:
+            - name: models
+              mountPath: /models
+          resources:
+            requests: {cpu: "16", memory: "64Gi"}
+            limits: {cpu: "16", memory: "64Gi"}
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: llm-model-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm
+  namespace: llm
+spec:
+  selector: {app: vllm}
+  ports:
+    - port: 8000
+      targetPort: 8000

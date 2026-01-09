@@ -1,0 +1,10 @@
+datasets:
+  chat:
+    schema: configs/datasets/chat_messages.json
+    sources: []
+  qa:
+    schema: configs/datasets/qa_question_answers.json
+    sources: []
+  code:
+    schema: configs/datasets/code_prompt_completion.json
+    sources: []

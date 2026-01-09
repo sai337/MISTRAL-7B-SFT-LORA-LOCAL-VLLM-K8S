@@ -1,0 +1,14 @@
+vllm:
+  host: 0.0.0.0
+  port: 8000
+  max_model_len: 4096
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+
+decoding_defaults:
+  temperature: 0.2
+  top_p: 0.9
+  frequency_penalty: 0.2
+  presence_penalty: 0.0
+  repetition_penalty: 1.08
+  stop: ["</s>"]

@@ -1,0 +1,8 @@
+{
+  "kind": "qa_question_answers",
+  "mapping": {
+    "question_field": "question",
+    "answers_field": "answers",
+    "answers_text_field": "text"
+  }
+}

@@ -1,0 +1,11 @@
+guard:
+  provider: granite_guardian_json
+  hf_model_id: ibm-granite/granite-guardian-3.2-3b-a800m
+  revision: main
+  max_new_tokens: 256
+
+policy:
+  deny_categories: [s1, s2, s3, s4, s5, s6, s7]
+  redaction_patterns:
+    - "(?i)aws_secret_access_key\s*[:=]\s*[A-Za-z0-9/+=]{20,}"
+    - "(?i)password\s*[:=]\s*\S+"

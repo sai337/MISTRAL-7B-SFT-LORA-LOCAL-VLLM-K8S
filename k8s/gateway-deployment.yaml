@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: llm
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: gateway}
+  template:
+    metadata:
+      labels: {app: gateway}
+    spec:
+      containers:
+        - name: gateway
+          image: REPLACE_ME/mistral-gateway:latest
+          env:
+            - name: VLLM_BASE
+              value: http://vllm.llm.svc.cluster.local:8000/v1
+            - name: GUARD_CONFIG
+              value: /app/configs/guardrails.yaml
+          ports:
+            - containerPort: 9000
+          resources:
+            requests: {cpu: "2", memory: "4Gi"}
+            limits: {cpu: "4", memory: "8Gi"}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: llm
+spec:
+  selector: {app: gateway}
+  ports:
+    - port: 9000
+      targetPort: 9000
